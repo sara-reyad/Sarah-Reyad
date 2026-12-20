@@ -71,13 +71,13 @@ function col(i){return COLS[i]}function cd(i){return COLD[i]}
 function pad(n){return(n<10?"0":"")+n}
 function ttl(n){return n.replace(/\.pdf$/i,"").replace(/_/g," ").replace(/\s+/g," ").trim()}
 function mb(b){return b>=1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB"}
-function url(id,n){return "pdfs/"+id+"/"+encodeURIComponent(n)}
+function url(id,f){return f.p?f.p.split("/").map(encodeURIComponent).join("/"):"pdfs/"+id+"/"+encodeURIComponent(f.n)}
 function norm(d){var o={};SUBJ.forEach(function(s){var a=(d&&d[s[0]]||[]).slice();a.sort(function(x,y){return x.n.localeCompare(y.n,undefined,{numeric:true})});o[s[0]]=a});return o}
 function repo(){var h=location.hostname,p=location.pathname.split("/").filter(Boolean);return[h.split(".")[0],(p[0]&&!/\.html?$/i.test(p[0]))?p[0]:h]}
 async function loadTree(){var c=null;try{c=JSON.parse(localStorage.getItem("hub_tree"))}catch(e){}
 if(c&&Date.now()-c.t<18e4)return c.d;
 var rp=repo(),r=await fetch("https://api.github.com/repos/"+rp[0]+"/"+rp[1]+"/git/trees/HEAD?recursive=1");if(!r.ok)throw 0;
-var j=await r.json(),d={};j.tree.forEach(function(e){var m=/^pdfs\/([^\/]+)\/([^\/]+\.pdf)$/i.exec(e.path);if(m){(d[m[1]]=d[m[1]]||[]).push({n:m[2],s:e.size||0})}});
+var j=await r.json(),d={};j.tree.forEach(function(e){var m=/^(?:pdfs\/)?(sad|dsa|ai|math3|arch|ethics)\/([^\/]+\.pdf)$/i.exec(e.path);if(m){var k=m[1].toLowerCase();(d[k]=d[k]||[]).push({n:m[2],s:e.size||0,p:e.path})}});
 try{localStorage.setItem("hub_tree",JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d}
 function render(){
 var id=location.hash.slice(1),sub=SUBJ.filter(function(s){return s[0]===id})[0],h="",total=0;
@@ -100,7 +100,7 @@ var b=document.getElementById("back");if(b)b.onclick=function(){location.hash=""
 wire(root);
 var q=document.getElementById("q");if(q)q.oninput=function(){var v=q.value.trim().toLowerCase(),r=document.getElementById("res"),ix=root.querySelector(".idx");if(!v){r.innerHTML="";ix.style.display="";return}ix.style.display="none";var out="",k=0;SUBJ.forEach(function(s){data[s[0]].forEach(function(f){if(ttl(f.n).toLowerCase().indexOf(v)>-1)out+=fileRow(f,s,k++,true)})});r.innerHTML=out?'<div class="list">'+out+'</div>':'<div class="empty">No files match “'+esc(v)+'”.</div>';wire(r)};
 }
-function fileRow(f,sub,i,showSub){var n=esc(ttl(f.n)),u=url(sub[0],f.n);return '<div class="file" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';animation-delay:'+(i*40)+'ms"><i class="fi">'+pad(i+1)+'</i><div class="fb"><div class="t">'+n+'</div><div class="row"><span class="d"><span class="pdf">PDF</span>'+(showSub?esc(sub[1]):mb(f.s))+'</span><span class="acts"><a class="btn" href="'+u+'" target="_blank" rel="noopener" data-open="'+u+'" data-name="'+n+'">Open</a><a class="btn" href="'+u+'" download="'+esc(f.n)+'">Save</a></span></div></div></div>'}
+function fileRow(f,sub,i,showSub){var n=esc(ttl(f.n)),u=url(sub[0],f);return '<div class="file" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';animation-delay:'+(i*40)+'ms"><i class="fi">'+pad(i+1)+'</i><div class="fb"><div class="t">'+n+'</div><div class="row"><span class="d"><span class="pdf">PDF</span>'+(showSub?esc(sub[1]):mb(f.s))+'</span><span class="acts"><a class="btn" href="'+u+'" target="_blank" rel="noopener" data-open="'+u+'" data-name="'+n+'">Open</a><a class="btn" href="'+u+'" download="'+esc(f.n)+'">Save</a></span></div></div></div>'}
 function wire(sc){sc.querySelectorAll("[data-open]").forEach(function(x){x.onclick=function(e){e.preventDefault();openViewer(x.dataset.open,x.dataset.name)}})}
 async function openViewer(u,name){
 var v=document.createElement("div");v.className="viewer";
