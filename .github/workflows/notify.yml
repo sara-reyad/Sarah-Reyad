@@ -14,4 +14,4 @@ jobs:
           curl -s -X POST "https://api.onesignal.com/notifications?c=push" \
             -H "Authorization: Key ${{ secrets.ONESIGNAL_API_KEY }}" \
             -H "Content-Type: application/json" \
-            -d '{"app_id":"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110","include_subscription_ids":["57c3a3aa-1bdd-4f04-b8c3-88fe42c00f5c"],"headings":{"en":"Sara Reyad"},"contents":{"en":"added a new file"},"url":"https://sara-reyad.github.io/Sarah-Reyad/"}'
+            -d '{"app_id":"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110","included_segments":["Total Subscriptions"],"headings":{"en":"Sara Reyad"},"contents":{"en":"added a new file"},"url":"https://sara-reyad.github.io/Sarah-Reyad/"}'
