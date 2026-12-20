@@ -1,1 +1,1 @@
-{"name":"Sara's Study Hub","short_name":"Study Hub","start_url":".","scope":".","display":"standalone","background_color":"#1c040c","theme_color":"#1c040c","icons":[{"src":"study-hub-icon.png","sizes":"512x512","type":"image/png"}]}
+{"name":"Sara's Study Hub","short_name":"Study Hub","start_url":".","scope":".","display":"standalone","background_color":"#1c040c","theme_color":"#1c040c","icons":[{"src":"study-hub-icon.jpg","sizes":"any","type":"image/jpeg"}]}
