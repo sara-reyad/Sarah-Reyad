@@ -1,25 +1,71 @@
 name: Notify new summary
 on:
-  workflow_dispatch:
-  workflow_run:
-    workflows: ["pages-build-deployment", "pages build and deployment"]
-    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '**.pdf'
+permissions:
+  contents: write
+  pages: write
 jobs:
   notify:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          fetch-depth: 0
+      - name: Add new PDFs to files.json
+        id: add
+        run: |
+          python3 - <<'PY'
+          import json, os
+          subjects = ["sad", "dsa", "ai", "math3", "arch", "ethics"]
+          with open("files.json", encoding="utf-8") as f:
+              data = json.load(f)
+          added = []
+          for s in subjects:
+              lst = data.setdefault(s, [])
+              known = {x["n"] for x in lst}
+              if os.path.isdir(s):
+                  for name in sorted(os.listdir(s)):
+                      if name.lower().endswith(".pdf") and name not in known:
+                          lst.append({"n": name, "s": os.path.getsize(os.path.join(s, name))})
+                          added.append(name)
+          with open("files.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=1)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+              f.write("names=" + ", ".join(added[:3]) + "\n")
+              f.write("count=" + str(len(added)) + "\n")
+          PY
+      - name: Commit files.json
+        if: steps.add.outputs.count != '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add files.json
+          git commit -m "Update files.json"
+          git pull --rebase
+          git push
+      - name: Wait for the site to update
+        if: steps.add.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
+          sleep 20
+          for i in $(seq 1 30); do
+            S=$(gh api repos/${{ github.repository }}/pages/builds/latest --jq .status || echo "")
+            if [ "$S" = "built" ]; then break; fi
+            sleep 10
+          done
+          sleep 20
       - name: Send push
+        if: steps.add.outputs.count != '0'
         env:
           KEY: ${{ secrets.ONESIGNAL_API_KEY }}
+          NAMES: ${{ steps.add.outputs.names }}
         run: |
-          FILES=$(git -c core.quotepath=false diff --name-only --diff-filter=A HEAD~1 HEAD -- '*.pdf' | xargs -d '\n' -n1 basename | head -3 | paste -sd ',')
-          if [ -z "$FILES" ]; then echo "No new PDF"; exit 0; fi
-          BODY=$(jq -n --arg f "$FILES" '{app_id:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",included_segments:["Total Users"],headings:{en:"Sara Reyad"},contents:{en:("added " + $f)},url:"https://sara-reyad.github.io/Sarah-Reyad/"}')
+          BODY=$(jq -n --arg f "$NAMES" '{app_id:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",included_segments:["Total Users"],headings:{en:"Sara Reyad"},contents:{en:("added " + $f)},url:"https://sara-reyad.github.io/Sarah-Reyad/"}')
           curl -s -X POST "https://api.onesignal.com/notifications?c=push" \
             -H "Authorization: Key $KEY" \
             -H "Content-Type: application/json" \
