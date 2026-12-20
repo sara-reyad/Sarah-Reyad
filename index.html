@@ -41,7 +41,9 @@ a.btn:hover,button.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
 button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:4px 11px;font:inherit;font-size:.72rem;cursor:pointer;transition:.25s}
 button.ghost:hover{color:var(--text);border-color:var(--rose)}
 .empty{color:var(--muted);padding:28px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:16px}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:60;background:#3a0c1d;color:var(--text);border:1px solid var(--rose);border-radius:99px;padding:9px 18px;font-size:.84rem;font-weight:600;white-space:nowrap;box-shadow:0 14px 34px -12px rgba(0,0,0,.7);cursor:pointer;animation:drop .5s cubic-bezier(.2,.7,.2,1) both}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 12px);transform:translateX(-50%);z-index:60;background:linear-gradient(180deg,#f1edef,#d9d2d6);color:#2a0813;border:1px solid rgba(255,255,255,.7);border-radius:99px;padding:10px 20px;font-size:.88rem;font-weight:700;white-space:nowrap;box-shadow:0 14px 34px -10px rgba(0,0,0,.75),0 0 0 4px rgba(236,231,234,.18);cursor:pointer;animation:drop .5s cubic-bezier(.2,.7,.2,1) both,pulse 1.6s ease-in-out .6s 4}
+.toast::before{content:"🔔 "}
+@keyframes pulse{0%,100%{box-shadow:0 14px 34px -10px rgba(0,0,0,.75),0 0 0 4px rgba(236,231,234,.18)}50%{box-shadow:0 14px 34px -10px rgba(0,0,0,.75),0 0 0 9px rgba(236,231,234,.32)}}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translateX(-50%)}}
 .viewer{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .viewer .bar2{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;font-size:.88rem;font-weight:700}
