@@ -1,69 +1,108 @@
 {
  "sad": [
   {
+   "n": "SAD_ Feasibility_Gantt.pdf",
+   "s": 2959085,
+   "p": "sad/SAD_ Feasibility_Gantt.pdf"
+  },
+  {
    "n": "SAD_ Labs 1-3 Review.pdf",
-   "s": 5278961
+   "s": 5278961,
+   "p": "sad/SAD_ Labs 1-3 Review.pdf"
+  },
+  {
+   "n": "SAD_Full Course (Ch 1-5) QR Code 2.pdf",
+   "s": 8361244,
+   "p": "sad/SAD_Full Course (Ch 1-5) QR Code 2.pdf"
+  },
+  {
+   "n": "SAD_Full Course (Ch 1-5) QR Code.pdf",
+   "s": 8361244,
+   "p": "sad/SAD_Full Course (Ch 1-5) QR Code.pdf"
   },
   {
    "n": "SAD_Labs 4-6 Review.pdf",
-   "s": 7824650
-  },
-  {
-   "n": "SAD_ Feasibility_Gantt.pdf",
-   "s": 2959085
+   "s": 7824650,
+   "p": "sad/SAD_Labs 4-6 Review.pdf"
   }
  ],
  "dsa": [
   {
-   "n": "Data Structures Code Practice Review QR.pdf",
-   "s": 5974963
-  },
-  {
-   "n": "Recap Data Structures Lec1,2.pdf",
-   "s": 9373310
-  },
-  {
-   "n": "DSA_Practice_Solved_All.pdf",
-   "s": 1985751
-  },
-  {
-   "n": "Data_Structures_Quiz_Models_1-60.pdf",
-   "s": 7104721
-  },
-  {
-   "n": "DS Labs 5-8(Q.A).pdf",
-   "s": 3093763
+   "n": "DS Exam Models_QA.pdf",
+   "s": 580876,
+   "p": "dsa/DS Exam Models_QA.pdf"
   },
   {
    "n": "DS Labs 5-8 Explain.pdf",
-   "s": 4916628
+   "s": 4916628,
+   "p": "dsa/DS Labs 5-8 Explain.pdf"
+  },
+  {
+   "n": "DS Labs 5-8(Q.A).pdf",
+   "s": 3093763,
+   "p": "dsa/DS Labs 5-8(Q.A).pdf"
+  },
+  {
+   "n": "DSA_Practice_Solved_All.pdf",
+   "s": 1985751,
+   "p": "dsa/DSA_Practice_Solved_All.pdf"
+  },
+  {
+   "n": "DS_Practical Prep All Code.pdf",
+   "s": 375171,
+   "p": "dsa/DS_Practical Prep All Code.pdf"
+  },
+  {
+   "n": "Data Structures Code Practice Review QR.pdf",
+   "s": 5974963,
+   "p": "dsa/Data Structures Code Practice Review QR.pdf"
+  },
+  {
+   "n": "Data_Structures_Quiz_Models_1-60.pdf",
+   "s": 7104721,
+   "p": "dsa/Data_Structures_Quiz_Models_1-60.pdf"
+  },
+  {
+   "n": "Recap Data Structures Lec1,2.pdf",
+   "s": 9373310,
+   "p": "dsa/Recap Data Structures Lec1,2.pdf"
   }
  ],
  "ai": [
   {
-   "n": "CORE_AI.pdf",
-   "s": 780940
+   "n": "AI_Summary_Midterm_review.pdf",
+   "s": 5941175,
+   "p": "ai/AI_Summary_Midterm_review.pdf"
   },
   {
-   "n": "AI_Summary_Midterm_review.pdf",
-   "s": 5941175
+   "n": "CORE_AI.pdf",
+   "s": 780940,
+   "p": "ai/CORE_AI.pdf"
   }
  ],
  "math3": [],
  "arch": [
   {
-   "n": "Summary Architecture and Questions.pdf",
-   "s": 8740113
+   "n": "Architecture_ Questions Lec1,2.pdf",
+   "s": 1138192,
+   "p": "arch/Architecture_ Questions Lec1,2.pdf"
   },
   {
-   "n": "Architecture_ Questions Lec1,2.pdf",
-   "s": 1138192
+   "n": "Summary Architecture and Questions.pdf",
+   "s": 8740113,
+   "p": "arch/Summary Architecture and Questions.pdf"
   }
  ],
  "ethics": [
   {
+   "n": "Ethics Midterm Review 2.pdf",
+   "s": 4461479,
+   "p": "ethics/Ethics Midterm Review 2.pdf"
+  },
+  {
    "n": "Ethics Midterm Review.pdf",
-   "s": 4461479
+   "s": 4461479,
+   "p": "ethics/Ethics Midterm Review.pdf"
   }
  ]
 }
