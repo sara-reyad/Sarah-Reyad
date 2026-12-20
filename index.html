@@ -75,7 +75,8 @@ header{position:relative}
 .hero>.hero-ico{color:rgba(255,255,255,.3);z-index:1}
 .pdf{background:color-mix(in srgb,var(--hc,#C21F64) 38%,transparent);border:1px solid color-mix(in srgb,var(--hc,#C21F64) 70%,transparent);color:color-mix(in srgb,var(--hc,#C21F64) 35%,#fff)}
 a.btn,button.btn{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),var(--hc,#C21F64);color:#fff;border:1px solid color-mix(in srgb,var(--hc,#C21F64) 55%,#fff 35%);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 7px 16px -7px var(--hc,#C21F64)}
-a.btn[download]{background:transparent;box-shadow:none;color:color-mix(in srgb,var(--hc,#C21F64) 40%,#fff);border-color:color-mix(in srgb,var(--hc,#C21F64) 60%,#fff 10%)}
+a.btn[download]{background:rgba(255,255,255,.07);box-shadow:none;color:#e6e0e3;border:1px solid rgba(230,224,227,.5)}
+a.btn[download]:hover{background:rgba(255,255,255,.14);color:#f2eef0}
 .file:hover{border-color:color-mix(in srgb,var(--hc,#C21F64) 70%,#fff 12%)}
 
 .idx{border-top:0;display:grid;gap:12px}
@@ -154,8 +155,10 @@ var p=await doc.getPage(i),w=pg.clientWidth-16,sc=w/p.getViewport({scale:1}).wid
 c.width=vp.width;c.height=vp.height;c.style.width=w+"px";c.style.height=(vp.height/dpr)+"px";pg.appendChild(c);
 await p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise}
 pm.remove()}catch(e){pm.textContent="Couldn’t preview this file here. Tap Save to download it."}}
-function chime(){try{var C=window.AudioContext||window.webkitAudioContext,c=new C(),done=false;var go=function(){if(done)return;done=true;[880,1318].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.16;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.75)})};if(c.state==="suspended"){var once=function(){document.removeEventListener("pointerdown",once);c.resume().then(go).catch(function(){})};document.addEventListener("pointerdown",once);c.resume().then(go).catch(function(){})}else go()}catch(e){}}
-function announce(){var ids=[],map={};SUBJ.forEach(function(s){data[s[0]].forEach(function(f){var k=s[0]+"/"+f.n;ids.push(k);map[k]=s[0]})});var seen=null;try{seen=JSON.parse(localStorage.getItem("hub_seen")||"null")}catch(e){}try{localStorage.setItem("hub_seen",JSON.stringify(ids))}catch(e){}if(!seen)return;var fresh=ids.filter(function(i){return seen.indexOf(i)<0});if(!fresh.length)return;var t=document.createElement("div");t.className="toast";t.textContent=fresh.length+(fresh.length===1?" new file added":" new files added")+" · tap to view";t.onclick=function(){location.hash=map[fresh[0]];t.remove()};document.body.appendChild(t);setTimeout(function(){t.remove()},9000);chime()}
+var AC=null;
+function playTone(){try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();var go=function(){[880,1318].forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.16;o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.75)})};if(AC.state==="running")go();else AC.resume().then(go).catch(function(){})}catch(e){}}
+function chime(){try{var C=window.AudioContext||window.webkitAudioContext;if(!AC)AC=new C();if(AC.state==="running"){playTone();return}var once=function(e){document.removeEventListener("pointerdown",once);if(e.target.closest&&e.target.closest(".toast"))return;playTone()};document.addEventListener("pointerdown",once)}catch(e){}}
+function announce(){var ids=[],map={};SUBJ.forEach(function(s){data[s[0]].forEach(function(f){var k=s[0]+"/"+f.n;ids.push(k);map[k]=s[0]})});var seen=null;try{seen=JSON.parse(localStorage.getItem("hub_seen")||"null")}catch(e){}try{localStorage.setItem("hub_seen",JSON.stringify(ids))}catch(e){}if(!seen)return;var fresh=ids.filter(function(i){return seen.indexOf(i)<0});if(!fresh.length)return;var t=document.createElement("div");t.className="toast";t.textContent=fresh.length+(fresh.length===1?" new file added":" new files added")+" · tap to view";t.onclick=function(){playTone();location.hash=map[fresh[0]];t.remove()};document.body.appendChild(t);setTimeout(function(){t.remove()},14000);chime()}
 window.addEventListener("hashchange",render);
 (async function(){
 if(location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}
