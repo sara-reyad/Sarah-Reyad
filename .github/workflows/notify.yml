@@ -1,0 +1,16 @@
+name: Notify new summary
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.pdf'
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send push
+        run: |
+          curl -s -X POST "https://api.onesignal.com/notifications?c=push" \
+            -H "Authorization: Key ${{ secrets.ONESIGNAL_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"app_id":"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110","included_segments":["Subscribed Users"],"headings":{"en":"ملخص جديد"},"contents":{"en":"تم إضافة ملف جديد، افتحي الموقع"},"url":"https://sara-reyad.github.io/Sarah-Reyad/"}'
