@@ -1,17 +1,26 @@
 name: Notify new summary
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '**.pdf'
+  workflow_run:
+    workflows: ["pages-build-deployment", "pages build and deployment"]
+    types: [completed]
 jobs:
   notify:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Send push
+        env:
+          KEY: ${{ secrets.ONESIGNAL_API_KEY }}
         run: |
+          FILES=$(git -c core.quotepath=false diff --name-only --diff-filter=A HEAD~1 HEAD -- '*.pdf' | xargs -d '\n' -n1 basename | head -3 | paste -sd ',')
+          if [ -z "$FILES" ]; then echo "No new PDF"; exit 0; fi
+          BODY=$(jq -n --arg f "$FILES" '{app_id:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",included_segments:["Total Users"],headings:{en:"Sara Reyad"},contents:{en:("added " + $f)},url:"https://sara-reyad.github.io/Sarah-Reyad/"}')
           curl -s -X POST "https://api.onesignal.com/notifications?c=push" \
-            -H "Authorization: Key ${{ secrets.ONESIGNAL_API_KEY }}" \
+            -H "Authorization: Key $KEY" \
             -H "Content-Type: application/json" \
-            -d '{"app_id":"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110","included_segments":["Total Users"],"headings":{"en":"Sara Reyad"},"contents":{"en":"added a new file"},"url":"https://sara-reyad.github.io/Sarah-Reyad/"}'
+            -d "$BODY"
