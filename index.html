@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sara’s Study Hub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sara’s Study Hub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>
 :root{color-scheme:dark;--bg:#1c040c;--text:#f7e8ee;--muted:#c99cab;--rose:#f4a9c4;--line:rgba(244,169,196,.18);--card:rgba(255,255,255,.05);--head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--sans:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -130,9 +130,16 @@ a.btn[download]:hover{background:rgba(255,255,255,.14);color:#f2eef0}
 .exp{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:.84rem;color:var(--muted)}
 .score{font-family:var(--head);font-size:2.4rem;margin:6px 0}
 
-/* no entrance animations: everything is already there when the page opens */
+/* iPhone font + deep blood-burgundy with depth + no entrance animations */
+:root{--bg:#1e0408;--text:#fbeff2;--muted:#d2a0aa;--ios:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,system-ui,sans-serif;--sans:var(--ios);--head:var(--ios)}
+body{background:radial-gradient(760px 520px at 0 0,#560a17 0,transparent 66%),radial-gradient(660px 460px at 100% 100%,#3a0610 0,transparent 70%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 38%,transparent 38%,rgba(0,0,0,.5) 100%)}
+h1{font-weight:700;letter-spacing:-.035em}h2,.nm{letter-spacing:-.02em}
+.hero{box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -26px 44px -22px rgba(0,0,0,.6),0 26px 44px -22px rgba(0,0,0,.85),0 10px 30px -14px var(--hc)}
+.file{box-shadow:0 10px 22px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -18px 28px -22px rgba(0,0,0,.85)}
+.search{box-shadow:0 8px 20px -12px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
 main,.ix,.file,.hero{animation:none!important}
-</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#1c040c"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#1e0408"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
 await OneSignal.init({appId:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base},notifyButton:{enable:true,position:"bottom-left"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Want a notification when new study files are added?",acceptButton:"Allow",cancelButton:"Later"},delay:{pageViews:1,timeDelay:4}}]}}})});
@@ -183,9 +190,9 @@ function render(){
 var id=location.hash.slice(1),sub=SUBJ.filter(function(s){return s[0]===id})[0],h="",total=0;if(id!==lastId){tab="files";qz=null;lastId=id}
 SUBJ.forEach(function(s){total+=data[s[0]].length});
 if(!sub){
-h+='<header>'+LAPTOP+'<span class="kick">Sara Reyad · Study notes</span><h1>Study Hub</h1><p class="sub">Summaries, solved sheets and PDFs, organised by subject. <b>'+total+'</b> '+(total===1?'file':'files')+' across <b>'+SUBJ.length+'</b> subjects.</p></header>'+annHTML()+examHTML()+'<input class="search" id="q" type="search" placeholder="Search all files…"><div id="res"></div><div class="idx">';
+h+='<header>'+LAPTOP+'<span class="kick">Sara Reyad · Study notes</span><h1>Study Hub</h1><p class="sub">Summaries, solved sheets and PDFs, organised by subject. <b>'+total+'</b> '+(total===1?'file':'files')+' across <b>'+SUBJ.length+'</b> subjects.</p></header>'+annHTML()+'<input class="search" id="q" type="search" placeholder="Search all files…"><div id="res"></div><div class="idx">';
 SUBJ.forEach(function(s,i){var n=data[s[0]].length;h+='<button class="ix" data-id="'+s[0]+'" style="--c:'+col(s[0])+';--cd:'+cd(s[0])+';--hc:'+hc(s[0])+';animation-delay:'+(i*70)+'ms"><i class="num">'+pad(i+1)+'</i><span class="nm">'+esc(s[1])+'<small>'+TAG[s[0]]+'</small></span><span class="ct"><span class="ico">'+ico(s[0])+'</span>'+n+(n===1?' file':' files')+'</span></button>'});
-h+='</div>';
+h+='</div>'+examHTML();
 }else{
 var si=SUBJ.indexOf(sub),fl=data[sub[0]];
 h+='<button class="back" id="back">← Index</button><section class="hero" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+'"><span class="hero-ico">'+ico(sub[0])+'</span><span class="kick">Subject '+pad(si+1)+'</span><h2>'+esc(sub[1])+'</h2><p class="tag">'+TAG[sub[0]]+' · '+fl.length+(fl.length===1?' file':' files')+'</p></section>'+tabsHTML(sub);
