@@ -2,7 +2,7 @@
   "announcements": [
     {
       "date": "2026-12-21",
-      "text": "Welcome! Final exam countdowns, quizzes and video playlists are now on the Study Hub."
+      "text": "{snow} Happy New Year 2027\nI wish you a successful year ahead {hearts}"
     }
   ],
   "exams": {
@@ -56,5 +56,10 @@
     "math3": [],
     "arch": [],
     "ethics": []
+  },
+  "material": {
+    "title": "Material",
+    "sub": "Course plan · Levels 1–4 · prerequisites",
+    "file": "Material_plan_Computer_science.pdf"
   }
 }
