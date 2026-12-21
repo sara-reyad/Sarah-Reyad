@@ -189,6 +189,7 @@ main,.ix,.file,.hero{animation:none!important}
 .annt{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.3px;text-transform:uppercase;color:rgba(42,8,19,.55)}
 .annh{font-size:16px;font-weight:700;line-height:1.3}
 .annp{font-size:15px;line-height:1.35;white-space:pre-line;color:rgba(42,8,19,.85)}
+.prep{margin:16px 0;padding:14px 16px;border:1.5px solid #f4a9c4;border-radius:18px}.prep summary{cursor:pointer;font-weight:600}.pd{margin:12px 0;padding-top:10px;border-top:1px solid var(--line)}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#1e0408"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
@@ -248,7 +249,7 @@ SUBJ.forEach(function(s){total+=data[s[0]].length});
 if(!sub){
 h+='<header>'+LAPTOP+'<span class="kick">Sara Reyad · Study notes</span><h1>Study Hub</h1><p class="sub">Summaries, solved sheets and PDFs, organised by subject. <b>'+total+'</b> '+(total===1?'file':'files')+' across <b>'+SUBJ.length+'</b> subjects.</p></header>'+annHTML()+'<input class="search" id="q" type="search" placeholder="Search all files…"><div id="res"></div><div class="idx">';
 SUBJ.forEach(function(s,i){var n=data[s[0]].length;h+='<button class="ix" data-id="'+s[0]+'" style="--c:'+col(s[0])+';--cd:'+cd(s[0])+';--hc:'+hc(s[0])+';animation-delay:'+(i*70)+'ms"><i class="num">'+pad(i+1)+'</i><span class="nm">'+esc(s[1])+'<small>'+TAG[s[0]]+'</small></span><span class="ct"><span class="ico">'+ico(s[0])+'</span>'+n+(n===1?' file':' files')+'</span></button>'});
-h+='</div>'+waStrip()+genHTML()+planCard()+examHTML()+fdbkHTML();
+h+='</div>'+waStrip()+genHTML()+planCard()+prepHTML()+examHTML()+fdbkHTML();
 }else{
 var si=SUBJ.indexOf(sub),fl=data[sub[0]];
 h+='<button class="back" id="back">← Index</button><section class="hero" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+'"><span class="hero-ico">'+ico(sub[0])+'</span><span class="kick">Subject '+pad(si+1)+'</span><h2>'+esc(sub[1])+'</h2><p class="tag">'+TAG[sub[0]]+' · '+fl.length+(fl.length===1?' file':' files')+'</p></section>'+tabsHTML(sub);
@@ -267,6 +268,20 @@ var PLAN="data:application/pdf;base64,JVBERi0xLjMKJb/3ov4KNjAgMCBvYmoKPDwgL0xpbm
 function card(icon,title,sub,label,attrs){return'<div class="file big"><i class="fi">'+icon+'</i><div class="fb"><div class="t">'+title+'</div><div class="row"><span class="d">'+sub+'</span><span class="acts"><a class="btn" '+attrs+'>'+label+'</a></span></div></div></div>'}
 function waCard(){return'<div style="--c:#c5ebcf;--hc:#12875A;margin:0 0 20px" class="list">'+card('💬','My summary group','Join on WhatsApp','Join','href="'+esc(WA)+'" target="_blank" rel="noopener"')+'</div>'}
 function waStrip(){return'<a class="wa" href="'+esc(WA)+'" target="_blank" rel="noopener"><span>💬 My summary group on WhatsApp</span><b>Join</b></a>'}
+function prepHTML(){var D=864e5,START=new Date(2026,11,21),N={sad:["Lecture","1 2 3 4 5 6 7"],dsa:["Lecture","1 2 3 4 5 6 7 8 9 10 11"],math3:["Lecture","1 2 3 4 5 6 7 8 9"],ai:["Chapter","1 (Part 1)|1 (Part 2)|2|3 (Part 1)|3 (Part 2)|4|5 (Part 1)|5 (Part 2)|6"],arch:["Lecture","1 2 3 4 5 6 7 8 10 11"]};
+function U(id){var t=N[id][1];return t.split(t.indexOf("|")<0?" ":"|")}
+function idx(ts){var d=new Date(ts);d.setHours(0,0,0,0);return Math.round((d-START)/D)}
+var E=[];SUBJ.forEach(function(x){var e=pExam(site.exams[x[0]]);if(e&&idx(e.ts)>=0)E.push({id:x[0],name:x[1],x:idx(e.ts)})});if(!E.length)return"";E.sort(function(a,b){return a.x-b.x});
+var plan=[],busy={},Q=[];function add(i,t){(plan[i]=plan[i]||[]).push(t)}
+function txt(e,l){return"<b>"+e.name+"</b>: "+N[e.id][0]+(l.length>1?"s ":" ")+l.join(", ")+" + exercises"}
+E.forEach(function(e){busy[e.x]=1;add(e.x,"📝 <b>"+e.name+" exam</b>");var v=Math.max(e.x-1,0);
+if(e.id==="arch"){var f=Math.max(e.x-2,0);var A=U("arch");add(f,txt(e,f===v?A:A.slice(0,5)));if(f!==v)add(v,txt(e,A.slice(5)));busy[f]=busy[v]=1}
+else{busy[v]=1;add(v,"<b>"+e.name+"</b>: "+(N[e.id]?"final revision"+(e.id==="math3"?" (Lecture 10)":""):"all lectures tonight")+" + past questions");if(N[e.id])U(e.id).forEach(function(u){Q.push({e:e,u:u,v:v})});}});
+function free(a,b){var n=0;for(var i=a;i<b;i++)if(!busy[i])n++;return n}
+var i=0;while(Q.length&&i<120){if(!busy[i]){var rate=1;Q.forEach(function(q,k){var n=free(i,q.v);if(n)rate=Math.max(rate,Math.ceil((k+1)/n))});var g=Q.splice(0,rate),j=0;while(j<g.length){var k=j;while(k+1<g.length&&g[k+1].e===g[j].e)k++;add(i,txt(g[j].e,g.slice(j,k+1).map(function(z){return z.u})));j=k+1}}
+if(Q.length&&Q[0].v<=i+1){var q=Q[0],r=Q.filter(function(z){return z.e===q.e});add(q.v,txt(q.e,r.map(function(z){return z.u})));Q=Q.filter(function(z){return z.e!==q.e})}i++}
+var now=Math.max(idx(Date.now()),0),rows=[];for(var d=now;d<plan.length;d++){var day=new Date(2026,11,21+d);rows.push('<p class="pd"><small>'+(d===idx(Date.now())?"Today · ":"")+day.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+'</small><br>'+(plan[d]||["Catch up on anything you missed"]).join("<br>")+'</p>')}
+return'<details class="prep"><summary>📚 How to study for finals</summary>'+rows.slice(0,7).join("")+(rows.length>7?'<details><summary>Show the full plan</summary>'+rows.slice(7).join("")+'</details>':"")+'</details>'}
 function planCard(){return'<div style="--c:#f4a9c4;--hc:#C21F64" class="list">'+card('🎓','Material plan','Computer Science · Levels 1–4 and majors','Open','href="'+PLAN+'" download="study_plan.pdf" data-open="'+PLAN+'" data-name="Material plan · Computer Science"')+'</div>'}
 function fileRow(f,sub,i,showSub){var n=esc(ttl(f.n)),u=url(sub[0],f);return '<div class="file" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+';animation-delay:'+(i*40)+'ms"><i class="fi">'+pad(i+1)+'</i><div class="fb"><div class="t">'+n+'</div><div class="row"><span class="d"><span class="pdf">'+esc(ext(f.n).toUpperCase()||"FILE")+'</span>'+(showSub?esc(sub[1]):mb(f.s))+'</span><span class="acts"><a class="btn" href="'+u+'" target="_blank" rel="noopener" '+(ext(f.n)==="pdf"?'data-open="'+u+'" data-name="'+n+'"':"")+'>Open</a><a class="btn" href="'+u+'" download="'+esc(f.n)+'">Save</a></span></div></div></div>'}
 function wire(sc){sc.querySelectorAll("[data-open]").forEach(function(x){x.onclick=function(e){e.preventDefault();openViewer(x.dataset.open,x.dataset.name)}})}
