@@ -106,13 +106,6 @@ a.btn[download]:hover{background:rgba(255,255,255,.14);color:#f2eef0}
 .ann p{margin:0;font-weight:600;font-size:.92rem;line-height:1.5}
 .ann small{display:block;margin-top:6px;opacity:.65;font-size:.7rem}
 .sec{font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--rose);margin:22px 0 10px}
-.cds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
-.cd{border-radius:16px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--hc) 45%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--hc) 26%,transparent),rgba(0,0,0,.32));box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
-.cd .cn{display:block;font-size:.72rem;color:var(--muted);line-height:1.25;min-height:1.8em}
-.cd .cv{display:block;font-family:var(--head);font-size:1.4rem;letter-spacing:-.03em;margin:4px 0 2px}
-.cd .cs{display:block;font-size:.68rem;color:var(--muted)}
-.cd .cr:not(:empty)::after{content:" · "}
-.cd.done{opacity:.55}
 .tabs{display:flex;gap:8px;margin:16px 0 4px;overflow-x:auto;padding-bottom:2px}
 .tab{font:inherit;font-size:.8rem;font-weight:700;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .tab i{font-style:normal;opacity:.7;margin-left:6px}
@@ -129,6 +122,22 @@ a.btn[download]:hover{background:rgba(255,255,255,.14);color:#f2eef0}
 .opt.bad{background:rgba(217,84,84,.28);border-color:#d95454}
 .exp{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:.84rem;color:var(--muted)}
 .score{font-family:var(--head);font-size:2.4rem;margin:6px 0}
+.mat{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;color:var(--text);cursor:pointer;margin:0 0 18px;padding:14px 16px;border-radius:16px;border:1px solid rgba(230,224,227,.45);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.mat:hover{border-color:rgba(255,255,255,.75)}
+.mat .mi{font-size:1.7rem;line-height:1}
+.mat b{display:block;font-family:var(--head);font-size:1.1rem;letter-spacing:-.02em}
+.mat small{display:block;color:var(--muted);font-size:.76rem;margin-top:2px}
+.mat .go{margin-left:auto;font-size:.74rem;font-weight:700;color:#2a0813;background:linear-gradient(180deg,#f1edef,#d9d2d6);border-radius:99px;padding:5px 14px}
+.xl{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.03);overflow:hidden;margin:0 0 8px}
+.xr{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);font-size:.86rem}
+.xr:last-child{border-bottom:0}
+.xr>i{width:8px;height:8px;border-radius:50%;background:var(--hc);flex:none;box-shadow:0 0 10px var(--hc)}
+.xr .xn{flex:1;min-width:0}
+.xr .xd{display:block;color:var(--muted);font-size:.72rem;margin-top:1px}
+.xr .xv{font-weight:700;white-space:nowrap}
+.xr.done{opacity:.5}
+#more .mat{margin-top:26px}
+#more .sec{margin-top:26px}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#1c040c"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
@@ -156,14 +165,15 @@ var rp=repo(),r=await fetch("https://api.github.com/repos/"+rp[0]+"/"+rp[1]+"/gi
 var j=await r.json(),d={},OK=/\.(pdf|jpe?g|png|gif|webp|heic|docx?|pptx?|xlsx?|txt|zip|rar)$/i;j.tree.forEach(function(e){if(e.type&&e.type!=="blob")return;if(!OK.test(e.path))return;var m=/^(?:pdfs\/)?(sad|dsa|ds|ai|math3|arch|ethics)\/(.+)$/i.exec(e.path),nm=e.path.split("/").pop(),k=null;if(m){k=m[1].toLowerCase();if(k==="ds")k="dsa"}else if(/^ds/i.test(nm))k="dsa";if(!k)return;(d[k]=d[k]||[]).push({n:nm,s:e.size||0,p:e.path})});
 try{localStorage.setItem("hub_tree",JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d}
 
-function normSite(j){j=j||{};var o={ann:(j.announcements||[]).slice(),exams:j.exams||{},videos:j.videos||{},quizzes:j.quizzes||{}};o.ann.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});return o}
+function normSite(j){j=j||{};var o={ann:(j.announcements||[]).slice(),exams:j.exams||{},videos:j.videos||{},quizzes:j.quizzes||{},material:(j.material&&j.material.file)?j.material:null};o.ann.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});return o}
 function pExam(s){s=String(s||"").trim();if(!s)return null;var t=/\d:\d/.test(s);if(/^\d{4}-\d{2}-\d{2}$/.test(s))s+=" 09:00";var d=new Date(s.replace(" ","T"));return isNaN(d.getTime())?null:{ts:d.getTime(),t:t}}
 function fmtD(e){var o={weekday:"short",day:"numeric",month:"short"};if(e.t){o.hour="numeric";o.minute="2-digit"}return new Date(e.ts).toLocaleString("en-GB",o)}
 function cdv(ts){var ms=ts-Date.now();if(ms<=0)return["Done ✓",""];var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>=1?[d+(d===1?" day":" days"),h+"h "+m+"m"]:[h+"h "+m+"m","today"]}
+function matHTML(){var m=site.material;if(!m)return"";return '<button class="mat" id="mat"><span class="mi">📘</span><span><b>'+esc(m.title||"Material")+'</b><small>'+esc(m.sub||"")+'</small></span><span class="go">Open</span></button>'}
 function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:"#"}
 function annHTML(){var a=site.ann.slice(0,3);if(!a.length)return"";return a.map(function(x){return '<div class="ann"><b>📢 Announcement</b><p dir="auto">'+esc(x.text||"")+'</p>'+(x.date?'<small>'+esc(x.date)+'</small>':"")+'</div>'}).join("")}
-function examHTML(){var L=[],now=Date.now();SUBJ.forEach(function(s){var e=pExam(site.exams[s[0]]);if(e)L.push({s:s,e:e})});if(!L.length)return"";L.sort(function(a,b){var pa=a.e.ts<now,pb=b.e.ts<now;return pa!==pb?(pa?1:-1):a.e.ts-b.e.ts});return '<div class="sec">Final exams</div><div class="cds">'+L.map(function(x){var v=cdv(x.e.ts);return '<div class="cd'+(x.e.ts<=now?' done':'')+'" data-ts="'+x.e.ts+'" style="--hc:'+hc(x.s[0])+'"><span class="cn">'+esc(x.s[1])+'</span><b class="cv">'+v[0]+'</b><span class="cs"><em class="cr" style="font-style:normal">'+v[1]+'</em>'+fmtD(x.e)+'</span></div>'}).join("")+'</div>'}
-function tick(){root.querySelectorAll(".cd").forEach(function(c){var ts=+c.dataset.ts,v=cdv(ts);c.querySelector(".cv").textContent=v[0];c.querySelector(".cr").textContent=v[1];c.classList.toggle("done",ts<=Date.now())})}
+function examHTML(){var L=[],now=Date.now();SUBJ.forEach(function(s){var e=pExam(site.exams[s[0]]);if(e)L.push({s:s,e:e})});if(!L.length)return"";L.sort(function(a,b){var pa=a.e.ts<now,pb=b.e.ts<now;return pa!==pb?(pa?1:-1):a.e.ts-b.e.ts});return '<div class="sec">Final exams</div><div class="xl">'+L.map(function(x){var v=cdv(x.e.ts);return '<div class="xr'+(x.e.ts<=now?' done':'')+'" data-ts="'+x.e.ts+'" style="--hc:'+hc(x.s[0])+'"><i></i><span class="xn">'+esc(x.s[1])+'<span class="xd">'+fmtD(x.e)+'</span></span><span class="xv">'+v[0]+'</span></div>'}).join("")+'</div>'}
+function tick(){root.querySelectorAll(".xr").forEach(function(c){var ts=+c.dataset.ts,v=cdv(ts);c.querySelector(".xv").textContent=v[0];c.classList.toggle("done",ts<=Date.now())})}
 function tabsHTML(sub){var id=sub[0],nf=data[id].length,nq=(site.quizzes[id]||[]).length,nv=(site.videos[id]||[]).length;return '<div class="subw" style="--c:'+col(id)+';--cd:'+cd(id)+';--hc:'+hc(id)+'"><div class="tabs"><button class="tab on" data-t="files">Files<i>'+nf+'</i></button><button class="tab" data-t="quiz">Quizzes<i>'+nq+'</i></button><button class="tab" data-t="vid">Videos<i>'+nv+'</i></button></div><div id="tabc"></div></div>'}
 function renderTab(sub){var id=sub[0],c=document.getElementById("tabc"),h="";if(!c)return;
 if(tab==="files"){var fl=data[id];c.innerHTML='<div class="list">'+(fl.length?fl.map(function(f,i){return fileRow(f,sub,i,false)}).join(""):'<div class="empty">No files here yet. Check back soon.</div>')+'</div>';wire(c);return}
@@ -180,9 +190,9 @@ function render(){
 var id=location.hash.slice(1),sub=SUBJ.filter(function(s){return s[0]===id})[0],h="",total=0;if(id!==lastId){tab="files";qz=null;lastId=id}
 SUBJ.forEach(function(s){total+=data[s[0]].length});
 if(!sub){
-h+='<header>'+LAPTOP+'<span class="kick">Sara Reyad · Study notes</span><h1>Study Hub</h1><p class="sub">Summaries, solved sheets and PDFs, organised by subject. <b>'+total+'</b> '+(total===1?'file':'files')+' across <b>'+SUBJ.length+'</b> subjects.</p></header>'+annHTML()+examHTML()+'<input class="search" id="q" type="search" placeholder="Search all files…"><div id="res"></div><div class="idx">';
+h+='<header>'+LAPTOP+'<span class="kick">Sara Reyad · Study notes</span><h1>Study Hub</h1><p class="sub">Summaries, solved sheets and PDFs, organised by subject. <b>'+total+'</b> '+(total===1?'file':'files')+' across <b>'+SUBJ.length+'</b> subjects.</p></header>'+annHTML()+'<input class="search" id="q" type="search" placeholder="Search all files…"><div id="res"></div><div class="idx">';
 SUBJ.forEach(function(s,i){var n=data[s[0]].length;h+='<button class="ix" data-id="'+s[0]+'" style="--c:'+col(s[0])+';--cd:'+cd(s[0])+';--hc:'+hc(s[0])+';animation-delay:'+(i*70)+'ms"><i class="num">'+pad(i+1)+'</i><span class="nm">'+esc(s[1])+'<small>'+TAG[s[0]]+'</small></span><span class="ct"><span class="ico">'+ico(s[0])+'</span>'+n+(n===1?' file':' files')+'</span></button>'});
-h+='</div>';
+h+='</div><div id="more">'+matHTML()+examHTML()+'</div>';
 }else{
 var si=SUBJ.indexOf(sub),fl=data[sub[0]];
 h+='<button class="back" id="back">← Index</button><section class="hero" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+'"><span class="hero-ico">'+ico(sub[0])+'</span><span class="kick">Subject '+pad(si+1)+'</span><h2>'+esc(sub[1])+'</h2><p class="tag">'+TAG[sub[0]]+' · '+fl.length+(fl.length===1?' file':' files')+'</p></section>'+tabsHTML(sub);
@@ -192,8 +202,9 @@ root.innerHTML='<main>'+h+'</main>';window.scrollTo(0,0);
 root.querySelectorAll(".ix").forEach(function(c){c.onclick=function(){location.hash=c.dataset.id}});
 var b=document.getElementById("back");if(b)b.onclick=function(){location.hash=""};
 wire(root);
+var mt=document.getElementById("mat");if(mt)mt.onclick=function(){openViewer(site.material.file.split("/").map(encodeURIComponent).join("/"),esc(site.material.title||"Material"))};
 if(sub){root.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.t===tab);b.onclick=function(){tab=b.dataset.t;qz=null;root.querySelectorAll(".tab").forEach(function(x){x.classList.toggle("on",x===b)});renderTab(sub)}});renderTab(sub)}
-var q=document.getElementById("q");if(q)q.oninput=function(){var v=q.value.trim().toLowerCase(),r=document.getElementById("res"),ix=root.querySelector(".idx");if(!v){r.innerHTML="";ix.style.display="";return}ix.style.display="none";var out="",k=0;SUBJ.forEach(function(s){data[s[0]].forEach(function(f){if(ttl(f.n).toLowerCase().indexOf(v)>-1)out+=fileRow(f,s,k++,true)})});r.innerHTML=out?'<div class="list">'+out+'</div>':'<div class="empty">No files match “'+esc(v)+'”.</div>';wire(r)};
+var q=document.getElementById("q");if(q)q.oninput=function(){var v=q.value.trim().toLowerCase(),r=document.getElementById("res"),ix=root.querySelector(".idx"),mo=document.getElementById("more");if(!v){r.innerHTML="";ix.style.display="";if(mo)mo.style.display="";return}ix.style.display="none";if(mo)mo.style.display="none";var out="",k=0;SUBJ.forEach(function(s){data[s[0]].forEach(function(f){if(ttl(f.n).toLowerCase().indexOf(v)>-1)out+=fileRow(f,s,k++,true)})});r.innerHTML=out?'<div class="list">'+out+'</div>':'<div class="empty">No files match “'+esc(v)+'”.</div>';wire(r)};
 }
 function fileRow(f,sub,i,showSub){var n=esc(ttl(f.n)),u=url(sub[0],f);return '<div class="file" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+';animation-delay:'+(i*40)+'ms"><i class="fi">'+pad(i+1)+'</i><div class="fb"><div class="t">'+n+'</div><div class="row"><span class="d"><span class="pdf">'+esc(ext(f.n).toUpperCase()||"FILE")+'</span>'+(showSub?esc(sub[1]):mb(f.s))+'</span><span class="acts"><a class="btn" href="'+u+'" target="_blank" rel="noopener" '+(ext(f.n)==="pdf"?'data-open="'+u+'" data-name="'+n+'"':"")+'>Open</a><a class="btn" href="'+u+'" download="'+esc(f.n)+'">Save</a></span></div></div></div>'}
 function wire(sc){sc.querySelectorAll("[data-open]").forEach(function(x){x.onclick=function(e){e.preventDefault();openViewer(x.dataset.open,x.dataset.name)}})}
