@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sara’s Study Hub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Sara’s Study Hub</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap"><style>
 :root{color-scheme:dark;--bg:#1c040c;--text:#f7e8ee;--muted:#c99cab;--rose:#f4a9c4;--line:rgba(244,169,196,.18);--card:rgba(255,255,255,.05);--head:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--sans:"DM Sans",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -130,29 +130,9 @@ a.btn[download]:hover{background:rgba(255,255,255,.14);color:#f2eef0}
 .exp{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.07);font-size:.84rem;color:var(--muted)}
 .score{font-family:var(--head);font-size:2.4rem;margin:6px 0}
 
-/* deep burgundy + iPhone look */
-:root{--bg:#2b0509;--text:#fbeff2;--muted:#d6a3ad;--rose:#f4a9c4;--line:rgba(244,169,196,.2);--card:rgba(255,255,255,.06);--ios:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,"Segoe UI",Roboto,system-ui,sans-serif;--sans:var(--ios);--head:var(--ios)}
-body{background:radial-gradient(800px 560px at 0 0,#5c0d19 0,transparent 66%),radial-gradient(680px 480px at 100% 100%,#440912 0,transparent 70%),var(--bg);background-attachment:fixed;-webkit-font-smoothing:antialiased}
-h1{letter-spacing:-.035em;font-weight:700}h2,.nm{letter-spacing:-.02em}
-.search{border-radius:12px;border-color:transparent;background:rgba(255,255,255,.09);box-shadow:none}
-.tabs{gap:0;background:rgba(255,255,255,.09);border-radius:10px;padding:2px;overflow:visible}
-.tab{flex:1;text-align:center;background:none;border:0;border-radius:8px;padding:7px 4px;font-weight:600;color:var(--muted)}
-.tab.on{color:#fff;background:var(--hc);border:0;box-shadow:0 2px 8px rgba(0,0,0,.4)}
-.idx{border:.5px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.06)}
-.ix{border:0;border-bottom:.5px solid var(--line);padding:14px 16px;grid-template-columns:34px 1fr auto 12px}
-.ix:last-child{border-bottom:0}
-.ix:hover,.ix:active{padding-left:16px;border-left:0;border-bottom:.5px solid var(--line);background:rgba(255,255,255,.09)}
-.ix:last-child:hover{border-bottom:0}
-.ix::after{content:"\203A";color:var(--muted);font-size:1.5rem;line-height:1;opacity:.7}
-.file:active{background:rgba(255,255,255,.12)}
-.viewer{animation:sheet .38s cubic-bezier(.32,.72,0,1)}
-@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
-.viewer .bar2{background:rgba(43,5,9,.85);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-bottom:.5px solid var(--line)}
-.toast{border-radius:18px}
-.bub{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:0;color:var(--text);border-radius:99px;padding:8px 15px;font:inherit;font-size:.85rem;font-weight:600;margin:0 0 14px;cursor:pointer;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.bub i{font-style:normal;background:var(--rose);color:#3a0f1d;border-radius:99px;font-size:.7rem;font-weight:700;padding:0 7px}
-.ann .btn{margin-top:10px}
-</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#2b0509"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
+/* no entrance animations: everything is already there when the page opens */
+main,.ix,.file,.hero{animation:none!important}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#1c040c"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
 await OneSignal.init({appId:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base},notifyButton:{enable:true,position:"bottom-left"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Want a notification when new study files are added?",acceptButton:"Allow",cancelButton:"Later"},delay:{pageViews:1,timeDelay:4}}]}}})});
@@ -184,10 +164,7 @@ function pExam(s){s=String(s||"").trim();if(!s)return null;var t=/\d:\d/.test(s)
 function fmtD(e){var o={weekday:"short",day:"numeric",month:"short"};if(e.t){o.hour="numeric";o.minute="2-digit"}return new Date(e.ts).toLocaleString("en-GB",o)}
 function cdv(ts){var ms=ts-Date.now();if(ms<=0)return["Done ✓",""];var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>=1?[d+(d===1?" day":" days"),h+"h "+m+"m"]:[h+"h "+m+"m","today"]}
 function safeUrl(u){u=String(u||"");return /^https?:\/\//i.test(u)?u:"#"}
-function annHTML(){var a=site.ann,seen=null,k=a.length?(a[0].date||"")+"|"+(a[0].text||""):"";try{seen=localStorage.getItem("hub_ann")}catch(e){}
-var big=a.length&&seen!==k?'<div class="ann" id="annn"><b>📢 New announcement</b><p dir="auto">'+esc(a[0].text||"")+'</p>'+(a[0].date?'<small>'+esc(a[0].date)+'</small>':"")+'<button class="btn" id="gotit" data-k="'+esc(k)+'" style="--hc:#7a0f1f">Got it</button></div>':"";
-var list=a.length?a.slice(0,5).map(function(x){return'<div class="ann" style="margin-top:8px"><p dir="auto">'+esc(x.text||"")+'</p>'+(x.date?'<small>'+esc(x.date)+'</small>':"")+'</div>'}).join(""):'<div class="empty" style="padding:16px;margin-bottom:12px">No announcements yet. New ones will show up here.</div>';
-return big+'<button class="bub" id="annb">📢 Announcements'+(a.length?' <i>'+a.length+'</i>':'')+'</button><div id="annx" style="display:none;margin-bottom:6px">'+list+'</div>'}
+function annHTML(){var a=site.ann.slice(0,3);if(!a.length)return"";return a.map(function(x){return '<div class="ann"><b>📢 Announcement</b><p dir="auto">'+esc(x.text||"")+'</p>'+(x.date?'<small>'+esc(x.date)+'</small>':"")+'</div>'}).join("")}
 function examHTML(){var L=[],now=Date.now();SUBJ.forEach(function(s){var e=pExam(site.exams[s[0]]);if(e)L.push({s:s,e:e})});if(!L.length)return"";L.sort(function(a,b){var pa=a.e.ts<now,pb=b.e.ts<now;return pa!==pb?(pa?1:-1):a.e.ts-b.e.ts});return '<div class="sec">Final exams</div><div class="cds">'+L.map(function(x){var v=cdv(x.e.ts);return '<div class="cd'+(x.e.ts<=now?' done':'')+'" data-ts="'+x.e.ts+'" style="--hc:'+hc(x.s[0])+'"><span class="cn">'+esc(x.s[1])+'</span><b class="cv">'+v[0]+'</b><span class="cs"><em class="cr" style="font-style:normal">'+v[1]+'</em>'+fmtD(x.e)+'</span></div>'}).join("")+'</div>'}
 function tick(){root.querySelectorAll(".cd").forEach(function(c){var ts=+c.dataset.ts,v=cdv(ts);c.querySelector(".cv").textContent=v[0];c.querySelector(".cr").textContent=v[1];c.classList.toggle("done",ts<=Date.now())})}
 function tabsHTML(sub){var id=sub[0],nf=data[id].length,nq=(site.quizzes[id]||[]).length,nv=(site.videos[id]||[]).length;return '<div class="subw" style="--c:'+col(id)+';--cd:'+cd(id)+';--hc:'+hc(id)+'"><div class="tabs"><button class="tab on" data-t="files">Files<i>'+nf+'</i></button><button class="tab" data-t="quiz">Quizzes<i>'+nq+'</i></button><button class="tab" data-t="vid">Videos<i>'+nv+'</i></button></div><div id="tabc"></div></div>'}
@@ -211,7 +188,7 @@ SUBJ.forEach(function(s,i){var n=data[s[0]].length;h+='<button class="ix" data-i
 h+='</div>';
 }else{
 var si=SUBJ.indexOf(sub),fl=data[sub[0]];
-h+='<button class="back" id="back">‹ Index</button><section class="hero" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+'"><span class="hero-ico">'+ico(sub[0])+'</span><span class="kick">Subject '+pad(si+1)+'</span><h2>'+esc(sub[1])+'</h2><p class="tag">'+TAG[sub[0]]+' · '+fl.length+(fl.length===1?' file':' files')+'</p></section>'+tabsHTML(sub);
+h+='<button class="back" id="back">← Index</button><section class="hero" style="--c:'+col(sub[0])+';--cd:'+cd(sub[0])+';--hc:'+hc(sub[0])+'"><span class="hero-ico">'+ico(sub[0])+'</span><span class="kick">Subject '+pad(si+1)+'</span><h2>'+esc(sub[1])+'</h2><p class="tag">'+TAG[sub[0]]+' · '+fl.length+(fl.length===1?' file':' files')+'</p></section>'+tabsHTML(sub);
 }
 h+='<footer>'+CAP+'Made by <b>Sara Reyad</b></footer>';
 root.innerHTML='<main>'+h+'</main>';window.scrollTo(0,0);
@@ -251,4 +228,4 @@ render();
 try{var t=norm(await loadTree());data=t;render()}catch(e){}
 announce();
 })();
-</script><script>document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#annb,#gotit");if(!b)return;if(b.id==="annb"){var x=document.getElementById("annx");x.style.display=x.style.display==="none"?"block":"none";return}try{localStorage.setItem("hub_ann",b.dataset.k)}catch(_){}var n=document.getElementById("annn");if(n)n.remove()});</script></body></html>
+</script></body></html>
