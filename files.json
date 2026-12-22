@@ -80,7 +80,13 @@
    "p": "ai/CORE_AI.pdf"
   }
  ],
- "math3": [],
+ "math3": [
+  {
+   "n": "Math_3_Questions_and_Exam.pdf",
+   "s": 4426497,
+   "p": "math3/Math_3_Questions_and_Exam.pdf"
+  }
+ ],
  "arch": [
   {
    "n": "Architecture_ Questions Lec1,2.pdf",
