@@ -34,7 +34,7 @@
   color-scheme: dark;
 
   /* Colour */
-  --bg: #07020f;
+  --bg: #0f0620;
   --text: #f3ecfb;
   --muted: #b9a6d6;
   --rose: #c4a6f5;
@@ -79,8 +79,8 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   background:
-    radial-gradient(760px 520px at 0 0, #1d0a3c 0, transparent 66%),
-    radial-gradient(660px 460px at 100% 100%, #100623 0, transparent 70%),
+    radial-gradient(760px 520px at 0 0, #2c1262 0, transparent 66%),
+    radial-gradient(660px 460px at 100% 100%, #1b0a3a 0, transparent 70%),
     var(--bg);
   background-attachment: fixed;
 }
@@ -1040,7 +1040,7 @@ a.btn[download]:hover {
   bottom: 0;
   z-index: 40;
   padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: rgba(7, 2, 15, 0.92);
+  background: rgba(15, 6, 32, 0.92);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
@@ -1517,7 +1517,8 @@ html[data-theme=light] .file,html[data-theme=light] .fdbk{background:rgba(255,25
 .annb{padding:9px 12px;gap:10px;border-radius:16px;margin:0 0 10px}.annic{width:32px;height:32px;border-radius:9px}.annic svg{width:22px;height:22px}.annt{font-size:10px}.annh{font-size:14px}.annp{font-size:13px;line-height:1.3}
 .cm.slim{margin:10px 0 20px;padding:9px 12px;gap:10px;border-radius:16px}.cm.slim .cmi{font-size:1.2rem}.cm.slim b{font-size:.9rem}.cm.slim small{font-size:.7rem}
 .osb.rec{max-height:78vh}.recl{overflow-y:auto;max-height:56vh}
-</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#07020f"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
+@media (min-width:760px){.dock .qts{max-width:1040px;gap:12px}.dock .qt{flex:1 0 84px;padding:12px 6px 10px}.dock .qt i{font-size:1.6rem}.dock .qt span{font-size:.85rem}}
+</style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#0f0620"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
 await OneSignal.init({appId:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base},notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Want a notification when new study files are added?",acceptButton:"Allow",cancelButton:"Later"},delay:{pageViews:1,timeDelay:4}}]}}})});
@@ -1656,7 +1657,7 @@ function lmsHTML(){return'<a class="cm lms" href="https://nlms.ecu.edu.eg/my/cou
 function themeNow(){return document.documentElement.getAttribute("data-theme")==="light"?"light":"dark"}
 function themeIco(){return themeNow()==="light"?"\u2600\ufe0f":"\ud83c\udf19"}
 function themeLbl(){return themeNow()==="light"?"Light":"Dark"}
-function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#e2d3f8":"#07020f"}
+function setTheme(t){document.documentElement.setAttribute("data-theme",t);try{localStorage.setItem("theme",t)}catch(e){}var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="light"?"#e2d3f8":"#0f0620"}
 try{var _t=localStorage.getItem("theme");if(_t)setTheme(_t)}catch(e){}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-theme-toggle]");if(!b)return;setTheme(themeNow()==="light"?"dark":"light");b.querySelector("i").textContent=themeIco();b.querySelector("span").textContent=themeLbl()});
 var OWEB="https://outlook.office.com/mail/",OAPP="https://aka.ms/cm6lga";
