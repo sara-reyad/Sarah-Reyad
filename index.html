@@ -1560,6 +1560,7 @@ try{localStorage.setItem("hub_tree",JSON.stringify({t:Date.now(),d:d}))}catch(e)
 var EXAMS0={arch:"2026-12-28 13:00",ethics:"2026-12-30 13:00",ai:"2027-01-04 13:00",dsa:"2027-01-10 13:00",sad:"2027-01-12 13:00",math3:"2027-01-14 13:00",report:"2027-01-17 13:00"};
 var DOTC={ai:"#8b5cf6",dsa:"#facc15",arch:"#ff5fa2",sad:"#3b82f6",math3:"#22c55e",ethics:"#f97316",report:"#06b6d4"};
 function normSite(j){j=j||{};var o={ann:(j.announcements||[]).slice(),exams:(function(){var o=Object.assign({},EXAMS0),x=j.exams||{};Object.keys(x).forEach(function(k){if(String(x[k]||"").trim())o[k]=x[k]});return o})(),videos:j.videos||{},quizzes:j.quizzes||{}};o.ann.sort(function(a,b){return String(b.date||"").localeCompare(String(a.date||""))});return o}
+site=normSite({});
 function pExam(s){s=String(s||"").trim();if(!s)return null;var t=/\d:\d/.test(s);if(/^\d{4}-\d{2}-\d{2}$/.test(s))s+=" 09:00";var d=new Date(s.replace(" ","T"));return isNaN(d.getTime())?null:{ts:d.getTime(),t:t}}
 function fmtD(e){var o={weekday:"short",day:"numeric",month:"short"};if(e.t){o.hour="numeric";o.minute="2-digit"}return new Date(e.ts).toLocaleString("en-GB",o)}
 function cdv(ts){var ms=ts-Date.now();if(ms<=0)return["Done ✓",""];var d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d>=1?[d+(d===1?" day":" days"),h+"h "+m+"m"]:[h+"h "+m+"m","today"]}
