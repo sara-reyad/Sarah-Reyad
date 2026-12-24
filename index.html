@@ -1559,20 +1559,9 @@ html[data-theme=light] .fdbk-msg.err{color:#b4174a}
 </style>
 <style>
 /* Soft, calm look */
-body::before,.hero::after{display:none!important}
-body{background:linear-gradient(180deg,#1a1030 0,#130b22 420px) fixed #130b22}
 main{padding-left:22px;padding-right:22px}
-h1{line-height:1.08;letter-spacing:-.02em}
-.laptop{width:88px;opacity:.85;filter:none;animation:none}
-.ico svg,.num{filter:none;text-shadow:none}
 .ix{padding:20px 6px}
-.hero{border:1px solid rgba(255,255,255,.12);box-shadow:none;background:linear-gradient(150deg,color-mix(in srgb,var(--hc) 68%,#1a1030),color-mix(in srgb,var(--hc) 35%,#130b22))}
 .list{gap:12px}
-.file,.file:hover{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.045);box-shadow:none;transform:none}
-.file:hover{background:rgba(255,255,255,.08)}
-a.btn,button.btn{background:color-mix(in srgb,var(--hc,var(--accent)) 80%,#fff 8%);border-color:transparent;box-shadow:none}
-.tab.on{background:var(--hc);border-color:transparent}
-.search{box-shadow:none}
 </style>
 <style>
 /* Lighter announcement */
@@ -1593,15 +1582,14 @@ a.btn,button.btn{background:color-mix(in srgb,var(--hc,var(--accent)) 80%,#fff 8
 .xtop svg+svg{margin-left:-10px}
 .xtop svg:nth-of-type(2){width:78px}
 .xtree{left:-8px;bottom:0;width:150px;opacity:.55;z-index:0}
-.dock{background:rgba(15,6,32,.6)}
-html[data-theme=light] .dock{background:rgba(226,211,248,.62)}
 @media (min-width:760px){
 .xframe{margin-top:118px}
 .xtop{top:-110px;height:122px}
 .xtop svg{width:104px}
 .xtop svg:nth-of-type(2){width:122px}
-.xtree{bottom:0;width:270px}
+.xtree{bottom:96px;width:250px}
 }
+@media (max-width:759px){.xtree{display:none}}
 </style>
 </head><body><div class="deco" aria-hidden="true"><span style="left:-6px;top:34%;font-size:78px;transform:rotate(-10deg)">&lt;/&gt;</span><span style="right:-4px;top:24%;font-size:64px;transform:rotate(9deg)">C++</span><span style="right:-8px;top:39%;font-size:54px;transform:rotate(5deg)">Python</span><span style="right:6px;top:55%;font-size:86px;transform:rotate(-7deg)">{ }</span><span style="left:2px;top:68%;font-size:92px;transform:rotate(8deg)">&sum;</span><svg class="corner-laptop" viewBox="0 0 140 100" aria-hidden="true"><rect x="14" y="14" width="104" height="72" rx="9" fill="#180a30" stroke="#c4a6f5" stroke-width="2.4"/><path d="M14 32h104" stroke="#c4a6f5" stroke-width="2.4"/><circle cx="26" cy="23" r="3" fill="#c4a6f5"/><circle cx="37" cy="23" r="3" fill="#cdbff8"/><circle cx="48" cy="23" r="3" fill="#e9dcff"/><path d="M30 46l13 11-13 11" fill="none" stroke="#e9dcff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="50" y="66" width="28" height="4.5" rx="2.2" fill="#c4a6f5"/></svg><span style="left:-2px;bottom:3%;font-size:56px;transform:rotate(6deg)">AI</span></div><div id="root"></div><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script><script>
 var SUBJ=[["sad","System Analysis & Design"],["dsa","Data Structures"],["ai","Artificial Intelligence"],["math3","Math 3"],["arch","Architecture"],["ethics","Ethics"],["report","Report Writing"]];
