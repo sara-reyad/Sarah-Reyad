@@ -1521,7 +1521,7 @@ html[data-theme=light] .file,html[data-theme=light] .fdbk{background:rgba(255,25
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="study-hub-icon.jpg"><meta name="theme-color" content="#0f0620"><script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script><script>
 window.OneSignalDeferred=window.OneSignalDeferred||[];
 OneSignalDeferred.push(async function(OneSignal){var base=location.pathname.replace(/[^\/]*$/,"");
-await OneSignal.init({appId:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base},notifyButton:{enable:false},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Want a notification when new study files are added?",acceptButton:"Allow",cancelButton:"Later"},delay:{pageViews:1,timeDelay:4}}]}}})});
+await OneSignal.init({appId:"c2f2c4f5-56fb-4c4f-83ef-1f6d2c7df110",serviceWorkerPath:base+"OneSignalSDKWorker.js",serviceWorkerParam:{scope:base},notifyButton:{enable:false},welcomeNotification:{title:"Sara Reyad",message:"Don\u2019t forget to join my WhatsApp group \ud83d\udc9c",url:"https://chat.whatsapp.com/D2NA3wcVwOg3lpdn6wsFRJ?s=cl&p=a&iam=2"},promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:true,text:{actionMessage:"Want a notification when new study files are added?",acceptButton:"Allow",cancelButton:"Later"},delay:{pageViews:1,timeDelay:4}}]}}})});
 </script><script data-goatcounter="https://sarahreyad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 (function(){function send(path){if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:path,event:true})}
@@ -1819,5 +1819,30 @@ x.fillStyle=document.documentElement.getAttribute("data-theme")==="light"?"#8f7a
 F.forEach(function(f){f.y+=f.v*s;f.x+=Math.sin(t/1400+f.p)*9*s;if(f.y>H+4){f.y=-4;f.x=Math.random()*W}x.globalAlpha=.25+f.r*.17;x.beginPath();x.arc(f.x,f.y,f.r,0,6.3);x.fill()});
 requestAnimationFrame(draw)}
 addEventListener("resize",size);size();requestAnimationFrame(draw)})();
+</script>
+<style>
+#wl{position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(10,4,24,.65)}
+#wl>div{width:100%;max-width:340px;background:#1f1238;color:#f5eefc;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:22px;text-align:center;direction:ltr}
+#wl h3{margin:0 0 6px;font-size:1.15rem}#wl p{margin:0 0 14px;font-size:.9rem;opacity:.8}
+#wl a,#wl button{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:11px;border-radius:99px;border:0;font:inherit;cursor:pointer;text-decoration:none}
+#wl a{background:#25d366;color:#06240f}#wl .n{background:#c9a7f5;color:#1d0b3a}#wl .x{background:none;color:inherit;opacity:.6}
+#wl small{display:block;margin-top:10px;opacity:.6}
+</style>
+<script>
+(function(){
+var K='wl-hide',W='https://chat.whatsapp.com/D2NA3wcVwOg3lpdn6wsFRJ?s=cl&p=a&iam=2';
+function get(){try{return +localStorage.getItem(K)||0}catch(e){return 0}}
+function hide(days){try{localStorage.setItem(K,Date.now()+days*864e5)}catch(e){}}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"]');if(a)hide(3650)},true);
+if(Date.now()<get())return;
+setTimeout(function(){
+var d=document.createElement('div');d.id='wl';
+d.innerHTML='<div dir="ltr"><h3>Don\u2019t forget \ud83d\udc9c</h3><p>Join my WhatsApp group to stay close to every new summary.</p><a target="_blank" rel="noopener" href="'+W+'">Join WhatsApp group</a><button class="n">Turn on notifications</button><button class="x">Later</button><small>iPhone: Share, then Add to Home Screen, and open the site from its icon</small></div>';
+document.body.appendChild(d);
+d.querySelector('a').onclick=function(){hide(3650);d.remove()};
+d.querySelector('.x').onclick=function(){hide(3);d.remove()};
+d.querySelector('.n').onclick=function(){hide(3);d.remove();(window.OneSignalDeferred=window.OneSignalDeferred||[]).push(function(O){O.Notifications.requestPermission()})};
+},9000);
+})();
 </script>
 </body></html>
